@@ -1,0 +1,78 @@
+﻿<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>しずくメモ</title>
+  <style>
+    body { font-family: sans-serif; background: #e0f7fa; text-align: center; }
+    .droplet {
+      display: inline-block;
+      width: 80px;
+      height: 100px;
+      background: #4fc3f7;
+      border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+      margin: 10px;
+      position: relative;
+      cursor: pointer;
+      transition: transform 0.3s ease;
+    }
+    .droplet:hover {
+      transform: scale(1.1);
+    }
+    .splash {
+      position: absolute;
+      width: 100px;
+      height: 100px;
+      background: url('splash.png') no-repeat center;
+      background-size: contain;
+      animation: splash 0.5s ease-out forwards;
+    }
+    @keyframes splash {
+      0% { opacity: 1; transform: scale(0.5); }
+      100% { opacity: 0; transform: scale(1.5); }
+    }
+  </style>
+</head>
+<body>
+  <h1>しずくメモ🫧</h1>
+  <input id="taskInput" placeholder="タスクを入力" />
+  <button onclick="addDroplet()">追加</button>
+  <div id="dropletContainer"></div>
+
+
+  <audio id="popSound" src="pop.mp3" preload="auto"></audio>
+
+
+  <script>
+    function addDroplet() {
+      const text = document.getElementById('taskInput').value;
+      if (!text) return;
+
+
+      const droplet = document.createElement('div');
+      droplet.className = 'droplet';
+      droplet.textContent = text;
+
+
+      droplet.onclick = () => {
+        const splash = document.createElement('div');
+        splash.className = 'splash';
+        splash.style.left = droplet.offsetLeft + 'px';
+        splash.style.top = droplet.offsetTop + 'px';
+        document.body.appendChild(splash);
+
+
+        document.getElementById('popSound').play();
+        droplet.remove();
+
+
+        setTimeout(() => splash.remove(), 500);
+      };
+
+
+      document.getElementById('dropletContainer').appendChild(droplet);
+      document.getElementById('taskInput').value = '';
+    }
+  </script>
+</body>
+</html>
